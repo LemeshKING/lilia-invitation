@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e9">
+  <meta name="description" content="Персональное приглашение на юбилей Лилии">
+  <title>Приглашение — Лилия</title>
+  <style>
+    :root {
+      --paper: #f4f0e9;
+      --paper-deep: #ebe4d9;
+      --ink: #383b32;
+      --muted: #77786d;
+      --olive: #68705c;
+      --olive-dark: #4f5947;
+      --line: rgba(68, 72, 59, .18);
+      --white: #fffdf8;
+      --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.locked { overflow: hidden; }
+    button, input, select, textarea { font: inherit; }
+    a { color: inherit; }
+
+    .opening {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.82), transparent 35%),
+        radial-gradient(ellipse at 85% 85%, rgba(184,174,151,.22), transparent 36%),
+        var(--paper);
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    .opening.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .opening-card {
+      position: relative;
+      width: min(100%, 520px);
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 58px 28px;
+      text-align: center;
+      border: 1px solid rgba(104,112,92,.35);
+      outline: 1px solid rgba(104,112,92,.22);
+      outline-offset: -10px;
+      background: rgba(255,253,248,.58);
+      box-shadow: 0 24px 70px rgba(63,57,45,.08);
+    }
+    .opening-card::before, .opening-card::after {
+      content: "✳";
+      position: absolute;
+      color: rgba(104,112,92,.42);
+      font-size: 42px;
+      font-weight: 300;
+    }
+    .opening-card::before { top: 34px; left: 36px; }
+    .opening-card::after { right: 36px; bottom: 34px; }
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--olive);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .28em;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+    .opening h1, .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: .015em;
+    }
+    .opening h1 { font-size: clamp(62px, 13vw, 100px); line-height: .95; }
+    .opening-subtitle {
+      max-width: 290px;
+      margin: 22px 0 34px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    .ornament { display: flex; align-items: center; gap: 12px; color: var(--olive); }
+    .ornament::before, .ornament::after { content: ""; width: 52px; height: 1px; background: var(--line); }
+    .open-button, .submit-button {
+      border: 1px solid var(--olive);
+      border-radius: 0;
+      padding: 15px 25px;
+      color: var(--white);
+      background: var(--olive);
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .open-button:hover, .submit-button:hover { background: var(--olive-dark); transform: translateY(-2px); }
+
+    main { overflow: hidden; }
+    .hero {
+      position: relative;
+      min-height: min(920px, 100svh);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 24px 100px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(255,253,248,.9) 0%, rgba(255,253,248,.6) 33%, transparent 68%),
+        linear-gradient(135deg, #e9e2d6 0%, #f5f1e9 48%, #e8e2d7 100%);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: min(34vw, 410px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(104,112,92,.19);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { left: -13%; top: -10%; }
+    .hero::after { right: -13%; bottom: -12%; }
+    .hero-inner { position: relative; z-index: 1; width: min(100%, 760px); }
+    .hero .eyebrow { margin-bottom: 32px; }
+    .hero h1 { font-size: clamp(82px, 18vw, 174px); line-height: .88; }
+    .hero-caption {
+      margin: 25px 0 0;
+      color: var(--olive-dark);
+      font-family: var(--serif);
+      font-size: clamp(21px, 3vw, 31px);
+      font-style: italic;
+    }
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 40px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .hero-date span { color: var(--olive); font-size: 16px; }
+    .scroll-note {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+    .scroll-note::after { content: ""; width: 1px; height: 34px; background: var(--olive); opacity: .55; }
+
+    .section { padding: 112px 24px; }
+    .section-inner { width: min(100%, 900px); margin: 0 auto; }
+    .section-kicker {
+      margin: 0 0 18px;
+      color: var(--olive);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .section-title {
+      margin: 0 auto;
+      max-width: 700px;
+      font-family: var(--serif);
+      font-size: clamp(39px, 7vw, 66px);
+      font-weight: 400;
+      line-height: 1.08;
+      text-align: center;
+    }
+    .intro { background: var(--white); }
+    .intro-copy {
+      max-width: 590px;
+      margin: 26px auto 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.75;
+      text-align: center;
+    }
+    .signature {
+      margin: 28px 0 0;
+      color: var(--olive);
+      font-family: var(--serif);
+      font-size: 29px;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .countdown-section { padding-top: 80px; padding-bottom: 80px; background: var(--paper-deep); }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      max-width: 580px;
+      margin: 38px auto 0;
+    }
+    .count-cell { padding: 20px 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+    .count-number { display: block; font-family: var(--serif); font-size: clamp(35px, 7vw, 56px); line-height: 1; }
+    .count-label { display: block; margin-top: 10px; color: var(--muted); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .count-placeholder { margin: 28px 0 0; color: var(--muted); font-family: var(--serif); font-size: 18px; font-style: italic; text-align: center; }
+
+    .details { background: var(--paper); }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 55px; background: var(--line); border: 1px solid var(--line); }
+    .detail-card { min-height: 230px; padding: 34px 22px; background: var(--paper); text-align: center; }
+    .detail-icon { display: block; margin-bottom: 22px; color: var(--olive); font-family: var(--serif); font-size: 28px; }
+    .detail-label { margin: 0 0 11px; color: var(--muted); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .detail-value { margin: 0; font-family: var(--serif); font-size: 23px; line-height: 1.35; }
+    .detail-note { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .map-link { display: inline-block; margin-top: 16px; color: var(--olive-dark); font-size: 9px; font-weight: 600; letter-spacing: .15em; text-decoration: none; text-transform: uppercase; border-bottom: 1px solid var(--olive); padding-bottom: 4px; }
+
+    .program { background: var(--white); }
+    .timeline { max-width: 620px; margin: 55px auto 0; }
+    .timeline-item { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .timeline-item:last-child { border-bottom: 1px solid var(--line); }
+    .timeline-time { color: var(--olive); font-family: var(--serif); font-size: 24px; }
+    .timeline-title { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .timeline-description { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    .rsvp { background: var(--olive-dark); color: var(--white); }
+    .rsvp .section-kicker { color: #d4d7c9; }
+    .rsvp .section-title { color: var(--white); }
+    .rsvp-intro { max-width: 520px; margin: 20px auto 0; color: rgba(255,253,248,.72); font-family: var(--serif); font-size: 18px; line-height: 1.65; text-align: center; }
+    .rsvp-form { max-width: 560px; margin: 42px auto 0; }
+    .rsvp-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { display: block; margin-bottom: 24px; }
+    .field-label { display: block; margin-bottom: 9px; color: rgba(255,253,248,.75); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .field input, .field select {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,.4);
+      border-radius: 0;
+      outline: none;
+      padding: 12px 2px;
+      color: var(--white);
+      background: transparent;
+      font-size: 14px;
+    }
+    .field input::placeholder { color: rgba(255,255,255,.5); }
+    .field select { color: var(--white); }
+    .field select option { color: var(--ink); }
+    .rsvp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    .whatsapp-button {
+      min-height: 54px;
+      border: 1px solid var(--white);
+      padding: 15px 18px;
+      color: var(--olive-dark);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .whatsapp-button:hover { color: var(--white); background: transparent; transform: translateY(-2px); }
+    .whatsapp-button.secondary { color: var(--white); background: transparent; }
+    .whatsapp-button.secondary:hover { color: var(--olive-dark); background: var(--white); }
+    .form-status { min-height: 24px; margin: 20px 0 0; color: #f1e6cd; font-size: 12px; line-height: 1.5; text-align: center; }
+    .footer { padding: 45px 24px; color: var(--muted); background: #e7e0d5; text-align: center; }
+    .footer-name { margin: 0; color: var(--olive-dark); font-family: var(--serif); font-size: 34px; font-style: italic; }
+    .footer-note { margin: 12px 0 0; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 680px) {
+      .opening-card { min-height: 540px; }
+      .section { padding: 82px 20px; }
+      .detail-grid { grid-template-columns: 1fr; margin-top: 36px; }
+      .detail-card { min-height: auto; padding: 30px 20px; }
+      .timeline-item { grid-template-columns: 68px 1fr; gap: 16px; }
+      .timeline-time { font-size: 21px; }
+      .timeline-title { font-size: 20px; }
+      .rsvp-fields, .rsvp-actions { grid-template-columns: 1fr; gap: 10px; }
+      .countdown { gap: 5px; }
+      .count-cell { padding: 17px 3px; }
+      .count-label { font-size: 8px; letter-spacing: .08em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="locked">
+  <!-- Стартовая обложка -->
+  <div class="opening" id="opening">
+    <div class="opening-card">
+      <p class="eyebrow">Особенное приглашение</p>
+      <h1 id="coverName">Лилия</h1>
+      <p class="opening-subtitle">Буду рада разделить с вами этот день</p>
+      <div class="ornament" aria-hidden="true">✧</div>
+      <button class="open-button" id="openInvitation" type="button">Открыть приглашение</button>
+    </div>
+  </div>
+
+  <main>
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow">Приглашение на праздник</p>
+        <h1 id="heroName">Лилия</h1>
+        <p class="hero-caption" id="eventTitle">Юбилей</p>
+        <div class="hero-date"><span>✧</span><strong id="heroDate">Дата будет объявлена</strong><span>✧</span></div>
+      </div>
+      <div class="scroll-note">Листайте вниз</div>
+    </header>
+
+    <section class="section intro">
+      <div class="section-inner reveal">
+        <p class="section-kicker">Дорогие мои</p>
+        <h2 class="section-title">Мне будет особенно приятно,<br>если вы будете рядом</h2>
+        <p class="intro-copy" id="introText">Приглашаю вас провести этот день в тёплой компании, с красивыми моментами, улыбками и хорошим настроением. Очень жду нашей встречи!</p>
+        <p class="signature" id="signature">С любовью, Лилия</p>
+      </div>
+    </section>
+
+    <section class="section countdown-section">
+      <div class="section-inner reveal">
+        <p class="section-kicker">Уже совсем скоро</p>
+        <h2 class="section-title">До нашей встречи</h2>
+        <div class="countdown" id="countdown" hidden>
+          <div class="count-cell"><span class="count-number" id="days">00</span><span class="count-label">дней</span></div>
+          <div class="count-cell"><span class="count-number" id="hours">00</span><span class="count-label">часов</span></div>
+          <div class="count-cell"><span class="count-number" id="minutes">00</span><span class="count-label">минут</span></div>
+          <div class="count-cell"><span class="count-number" id="seconds">00</span><span class="count-label">секунд</span></div>
+        </div>
+        <p class="count-placeholder" id="countPlaceholder">Сохраните дату — буду ждать вас!</p>
+      </div>
+    </section>
+
+    <section class="section details">
+      <div class="section-inner reveal">
+        <p class="section-kicker">Запишите, чтобы не забыть</p>
+        <h2 class="section-title">Детали праздника</h2>
+        <div class="detail-grid">
+          <article class="detail-card">
+            <span class="detail-icon">✧</span>
+            <p class="detail-label">Когда</p>
+            <p class="detail-value" id="detailDate">Укажите дату</p>
+            <p class="detail-note" id="detailTime">Время начала уточняется</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-icon">⌖</span>
+            <p class="detail-label">Где</p>
+            <p class="detail-value" id="detailVenue">Название площадки</p>
+            <p class="detail-note" id="detailAddress">Адрес мероприятия</p>
+            <a class="map-link" id="mapLink" href="#" target="_blank" rel="noopener" hidden>Открыть карту</a>
+          </article>
+          <article class="detail-card">
+            <span class="detail-icon">♡</span>
+            <p class="detail-label">До какого числа ответить</p>
+            <p class="detail-value" id="detailDeadline">До уточнения</p>
+            <p class="detail-note">Пожалуйста, дайте знать, сможете ли прийти</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section program">
+      <div class="section-inner reveal">
+        <p class="section-kicker">План на день</p>
+        <h2 class="section-title">Будет красиво и душевно</h2>
+        <div class="timeline" id="timeline">
+          <div class="timeline-item"><div class="timeline-time">15:30</div><div><h3 class="timeline-title">Встреча гостей</h3><p class="timeline-description">Обнимемся и настроимся на праздник</p></div></div>
+          <div class="timeline-item"><div class="timeline-time">16:00</div><div><h3 class="timeline-title">Начало вечера</h3><p class="timeline-description">Тёплые слова, поздравления и праздничный ужин</p></div></div>
+          <div class="timeline-item"><div class="timeline-time">20:00</div><div><h3 class="timeline-title">Музыка и танцы</h3><p class="timeline-description">Самое время отложить заботы и веселиться</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rsvp" id="rsvp">
+      <div class="section-inner reveal">
+        <p class="section-kicker">Пожалуйста, ответьте</p>
+        <h2 class="section-title">Вы придёте?</h2>
+        <p class="rsvp-intro">Пожалуйста, сообщите, сможете ли вы разделить со мной этот день. Нажмите подходящую кнопку — WhatsApp откроется с готовым сообщением.</p>
+        <div class="rsvp-form" id="rsvpForm">
+          <div class="rsvp-fields">
+            <label class="field"><span class="field-label">Ваше имя</span><input id="guestName" name="guestName" type="text" placeholder="Как к вам обращаться?" autocomplete="name"></label>
+            <label class="field"><span class="field-label">Сколько вас будет?</span><select id="guestCount" name="guestCount"><option value="1">1 человек</option><option value="2">2 человека</option><option value="3">3 человека</option><option value="4">4 человека</option><option value="5 и более">5 и более</option></select></label>
+          </div>
+          <div class="rsvp-actions">
+            <button class="whatsapp-button" type="button" data-answer="С удовольствием буду!">Да, буду!</button>
+            <button class="whatsapp-button secondary" type="button" data-answer="К сожалению, не смогу прийти">Не смогу прийти</button>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite">После открытия WhatsApp останется только нажать «Отправить».</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-name" id="footerName">Лилия</p>
+      <p class="footer-note">С нетерпением жду встречи</p>
+    </footer>
+  </main>
+
+  <script>
+    /*
+      НАСТРОЙКИ ПРИГЛАШЕНИЯ
+      Меняйте значения здесь — основные надписи на странице обновятся автоматически.
+      Дата для отсчёта: формат ГГГГ-ММ-ДДTЧЧ:ММ:СС. Например, 2027-06-20T17:00:00.
+      Укажите номер WhatsApp получателя в whatsappPhone: международный формат без +, пробелов и скобок.
+    */
+    const INVITATION = {
+      name: "Лилия",
+      eventTitle: "Юбилей",
+      dateText: "30 января 2027 года",
+      dateISO: "2027-01-30T16:00:00", // отсчёт до начала 30 января 2027 года
+      time: "16:00",
+      venue: `Банкетный зал "Премьер Форум"`,
+      address: "Новосибирск, Инская, 56",
+      mapUrl: "https://2gis.ru/novosibirsk/firm/70000001036970227?m=82.936955%2C55.009674%2F16", // ссылка на Яндекс Карты или Google Maps
+      replyDeadline: "До 18 января 2027 года",
+      introText: "Приглашаю вас провести этот день в тёплой компании, с красивыми моментами, улыбками и хорошим настроением. Очень жду нашей встречи!",
+      whatsappPhone: "79137256739" // например: "37120000000" — номер получателя в международном формате без знака +
+    };
+
+    const setText = (id, value) => {
+      const element = document.getElementById(id);
+      if (element && value) element.textContent = value;
+    };
+
+    function applyInvitation() {
+      setText("coverName", INVITATION.name);
+      setText("heroName", INVITATION.name);
+      setText("footerName", INVITATION.name);
+      setText("signature", `С любовью, ${INVITATION.name}`);
+      setText("eventTitle", INVITATION.eventTitle);
+      setText("heroDate", INVITATION.dateText);
+      setText("detailDate", INVITATION.dateText);
+      setText("detailTime", INVITATION.time);
+      setText("detailVenue", INVITATION.venue);
+      setText("detailAddress", INVITATION.address);
+      setText("detailDeadline", INVITATION.replyDeadline);
+      setText("introText", INVITATION.introText);
+
+      const mapLink = document.getElementById("mapLink");
+      if (INVITATION.mapUrl) {
+        mapLink.href = INVITATION.mapUrl;
+        mapLink.hidden = false;
+      }
+
+      if (INVITATION.dateISO) {
+        const target = new Date(INVITATION.dateISO);
+        if (!Number.isNaN(target.getTime())) {
+          document.getElementById("countdown").hidden = false;
+          document.getElementById("countPlaceholder").hidden = true;
+          updateCountdown(target);
+          window.setInterval(() => updateCountdown(target), 1000);
+        }
+      }
+    }
+
+    function updateCountdown(target) {
+      const diff = Math.max(0, target.getTime() - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      setText("days", String(days).padStart(2, "0"));
+      setText("hours", String(hours).padStart(2, "0"));
+      setText("minutes", String(minutes).padStart(2, "0"));
+      setText("seconds", String(seconds).padStart(2, "0"));
+    }
+
+    document.getElementById("openInvitation").addEventListener("click", () => {
+      document.getElementById("opening").classList.add("is-hidden");
+      document.body.classList.remove("locked");
+    });
+
+    document.querySelectorAll(".whatsapp-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const guestName = document.getElementById("guestName").value.trim();
+        const guestCount = document.getElementById("guestCount").value;
+        const attendance = button.dataset.answer;
+        const status = document.getElementById("formStatus");
+        const phone = String(INVITATION.whatsappPhone || "").replace(/\D/g, "");
+
+        if (!guestName) {
+          status.textContent = "Пожалуйста, укажите своё имя — так Лилия будет знать, кто отвечает.";
+          document.getElementById("guestName").focus();
+          return;
+        }
+
+        if (!phone) {
+          status.textContent = "Сначала укажите номер WhatsApp в настройке whatsappPhone в конце файла index.html.";
+          return;
+        }
+
+        const messageLines = [
+          `Здравствуй! Это ${guestName}.`,
+          `Спасибо за приглашение на ${INVITATION.eventTitle}.`,
+          `Мой ответ: ${attendance}`,
+          attendance === "С удовольствием буду!" ? `Нас будет: ${guestCount}.` : ""
+        ].filter(Boolean);
+        const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(messageLines.join("\n"))}`;
+
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        status.textContent = "WhatsApp откроется с готовым сообщением. Проверьте его и нажмите «Отправить».";
+      });
+    });
+
+    // Плавное появление секций при прокрутке.
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+    applyInvitation();
+  </script>
+</body>
+</html>

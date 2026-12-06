@@ -64,6 +64,8 @@
       object-position: center;
     }
     .open-button {
+      /* Прозрачная кликабельная область поверх кнопки, уже нарисованной на обложке.
+         Не показываем второй текст, чтобы он не смещался и не переносился на телефонах. */
       position: absolute;
       left: 28.2%;
       top: 84.2%;
@@ -75,11 +77,14 @@
       border-radius: 999px;
       color: transparent;
       background: transparent;
+      box-shadow: none;
       cursor: pointer;
       font-size: 0;
+      line-height: 0;
       letter-spacing: 0;
       text-transform: none;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
     .open-button:focus-visible {
       outline: 2px solid #e8c889;
@@ -112,7 +117,7 @@
     }
     .ornament { display: flex; align-items: center; gap: 12px; color: var(--olive); }
     .ornament::before, .ornament::after { content: ""; width: 52px; height: 1px; background: var(--line); }
-    .open-button, .submit-button {
+    .submit-button {
       border: 1px solid var(--olive);
       border-radius: 0;
       padding: 15px 25px;
@@ -125,7 +130,8 @@
       text-transform: uppercase;
       transition: background .2s ease, transform .2s ease;
     }
-    .open-button:hover, .submit-button:hover { background: var(--olive-dark); transform: translateY(-2px); }
+    .submit-button:hover { background: var(--olive-dark); transform: translateY(-2px); }
+    .open-button:hover { background: transparent; transform: none; }
 
     main { overflow: hidden; }
     .hero {
@@ -444,14 +450,14 @@
       name: "Лилия",
       eventTitle: "Юбилей",
       dateText: "30 января 2027 года",
-      dateISO: "2027-01-30T16:00:00", // отсчёт до начала 30 января 2027 года
+      dateISO: "2027-01-30T00:00:00", // отсчёт до начала 30 января 2027 года
       time: "16:00",
-      venue: `Банкетный зал "Премьер Форум"`,
+      venue: `Банкетный зал "Премьер Форму"`,
       address: "Новосибирск, Инская, 56",
       mapUrl: "https://2gis.ru/novosibirsk/firm/70000001036970227?m=82.936955%2C55.009674%2F16", // ссылка на Яндекс Карты или Google Maps
       replyDeadline: "До 18 января 2027 года",
       introText: "Приглашаю вас провести этот день в тёплой компании, с красивыми моментами, улыбками и хорошим настроением. Очень жду нашей встречи!",
-      whatsappPhone: "" // например: "37120000000" — номер получателя в международном формате без знака +
+      whatsappPhone: "79137256739" // например: "37120000000" — номер получателя в международном формате без знака +
     };
 
     const setText = (id, value) => {
